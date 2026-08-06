@@ -1,0 +1,27 @@
+name: SIM GSM Add-on
+version: "1.0.3"
+slug: simgsmaddon
+description: GSM modem service for Home Assistant
+
+arch:
+  - amd64
+
+startup: services
+boot: auto
+
+init: false
+
+host_network: true
+
+uart: true
+
+ports:
+  5000/tcp: 5000
+
+options:
+  port: "/dev/serial/by-id/CHANGE_ME"
+  baudrate: 9600
+
+schema:
+  port: "device(subsystem=tty)"
+  baudrate: int
